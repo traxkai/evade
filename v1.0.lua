@@ -1,88 +1,410 @@
---[[ Protected by Lua Guard ]]
+--[[
+    KAI EVADE V1.0 - Studio LocalScript
+    Credit: TikTok @trawkw
+    script evade auto farm
+]]
 
-( function (...) local Players = game:GetService("\080\108\097\121\101\114\115") local Lighting = game:GetService("\076\105\103\104\116\105\110\103") local TweenService = game:GetService("\084\119\101\101\110\083\101\114\118\105\099\101") local _lIllIIllIl = Players.LocalPlayer local _lIIIIIIIII = _lIllIIllIl:WaitForChild("\080\108\097\121\101\114\071\117\105") local _IIIlllllll = { PlatformSize = Vector3.new(0x1E, 0x1, 0x1E), PlatformHeight = 0x12C, PlatformImage = "\114\098\120\097\115\115\101\116\105\100\058\047\047\049\048\055\053\053\053\048\048\049\052\048\052\050\050\057", HoverHeight = 0x3, DipDown = true, StayTime = 0x1, FarmDelay = 0x2, MaxAttempts = 0x3, SkipSeconds = 0x2, } local _IlIIIllIll = workspace:FindFirstChild("\069\102\102\101\099\116\115") or workspace:FindFirstChild("\084\105\099\107\101\116\115") or workspace local _lllIlIIlII, alive, collected = false, true, 0x0 local _llIlIIIIll, platform, platformCenter, platformStandCFrame, groundCFrame local _IIIllIIIll = {} local _IIIIllIIII = setmetatable({}, { __mode = "\107" }) local _lIIlIIIIIl = setmetatable({}, { __mode = "\107" }) local _llIIlIllll = {} local function _IIllIlIIIl() local _IllIlIlIIl = _lIllIIllIl.Character local _IIlIIIlIIl = _IllIlIlIIl and _IllIlIlIIl:FindFirstChildOfClass("\072\117\109\097\110\111\105\100") local _IllIlIllll = _IllIlIlIIl and _IllIlIlIIl:FindFirstChild("\072\117\109\097\110\111\105\100\082\111\111\116\080\097\114\116") if _IIlIIIlIIl and _IIlIIIlIIl.Health > 0x0 and _IllIlIllll then return _IllIlIllll end
- end
- local function _llIlIIIIII(visual) for _, child in ipairs(visual:GetChildren()) do if child:IsA("\077\111\100\101\108") and child.Name ~= "\065\110\105\109\097\116\105\111\110\067\111\110\116\114\111\108\108\101\114" and child.Name ~= "\077\065\083\095\102\105\108\101\115" then local _IIIlIlllII = string.lower(child.Name) if _IIIlIlllII ~= "\116\105\099\107\101\116" and not string.find(_IIIlIlllII, "\116\105\099\107\101\116", 0x1, true) then return child.Name end
- end
- end
- end
- local function _IIlIlIlIll(obj) if obj.Name ~= "\086\105\115\117\097\108" then return false end
- local _llIlIllIll = obj while _llIlIllIll and _llIlIllIll ~= workspace do if string.find(string.lower(_llIlIllIll.Name), "\112\097\100", 0x1, true) then return false end
- _llIlIllIll = _llIlIllIll.Parent end
- if not _llIlIIIIII(obj) then return false end
- local _IlIlIlIllI = obj:IsA("\066\097\115\101\080\097\114\116") and obj or obj:FindFirstChildWhichIsA("\066\097\115\101\080\097\114\116", true) return _IlIlIlIllI ~= nil and _IlIlIlIllI.Position.Y >= -0x7D0 and not (_IlIlIlIllI.Position.X == 0x0 and _IlIlIlIllI.Position.Z == 0x0) end
- local function _lIIIIIIIlI(obj) return obj:IsA("\066\097\115\101\080\097\114\116") and obj or obj:FindFirstChildWhichIsA("\066\097\115\101\080\097\114\116", true) end
- local function _lIlIllllII(obj) if not _IIlIlIlIll(obj) or _llIIlIllll[obj] then return end
- local _IIlllIIIIl = Instance.new("\072\105\103\104\108\105\103\104\116") _IIlllIIIIl.Name = "\075\065\073\095\084\105\099\107\101\116\069\083\080" _IIlllIIIIl.Adornee = obj _IIlllIIIIl.FillColor = Color3.fromRGB(0xC3, 0x85, 0xFF) _IIlllIIIIl.OutlineColor = Color3.fromRGB(0x0, 0xAA, 0xFF) _IIlllIIIIl.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop _IIlllIIIIl.Parent = _lIIIIIIIII _llIIlIllll[obj] = _IIlllIIIIl end
- local function _llIlIllIIl(obj) if _llIIlIllll[obj] then _llIIlIllll[obj]:Destroy(); _llIIlIllll[obj] = nil end
- end
- local function _lIIIIlIIll(obj) if _IIlIlIlIll(obj) then _IIIllIIIll[obj] = true; _lIlIllllII(obj) end
- end
- for _, obj in ipairs(_IlIIIllIll:GetDescendants()) do _lIIIIlIIll(obj) end
- _IlIIIllIll.DescendantAdded:Connect( function (obj) task.wait(0.2) if alive then _lIIIIlIIll(obj) end
- end
- ) _IlIIIllIll.DescendantRemoving:Connect( function (obj) if _IIIllIIIll[obj] then _IIIllIIIll[obj] = nil _llIlIllIIl(obj) if obj == _llIlIIIIll then collected += 0x1 _llIlIIIIll = nil end
- end
- end
- ) local function _IIlIllllIl() if platform and platform.Parent then return end
- if not platformCenter then return end
- platform = Instance.new("\080\097\114\116") platform.Name = "\075\065\073\095\084\105\099\107\101\116\070\097\114\109\080\108\097\116\102\111\114\109" platform.Anchored = true platform.CanCollide = true platform.Size = _IIIlllllll.PlatformSize platform.Position = platformCenter platform.Material = Enum.Material.SmoothPlastic platform.Color = Color3.fromRGB(0x23, 0x23, 0x2D) platform.Parent = workspace if _IIIlllllll.PlatformImage ~= "" then local _IllllIlIII = Instance.new("\068\101\099\097\108") _IllllIlIII.Texture = _IIIlllllll.PlatformImage _IllllIlIII.Face = Enum.NormalId.Top _IllllIlIII.Parent = platform end
- end
- local function _IIlIIllllI(_IllIlIllll) groundCFrame = _IllIlIllll.CFrame platformCenter = _IllIlIllll.Position + Vector3.new(0x0, _IIIlllllll.PlatformHeight, 0x0) platformStandCFrame = CFrame.new(platformCenter + Vector3.new(0x0, _IIIlllllll.PlatformSize.Y / 0x2 + 0x3, 0x0)) _IIlIllllIl() end
- local function _lIIIlIlIII(_IllIlIllll) if not platformStandCFrame then return end
- _IIlIllllIl() _IllIlIllll.CFrame = platformStandCFrame _IllIlIllll.AssemblyLinearVelocity = Vector3.zero end
- local function _IlIlIIIIIl() if platform then platform:Destroy(); platform = nil end
- platformCenter, platformStandCFrame = nil, nil end
- local function _llIlIIIlII(_IllIlIllll, respectSkip) local _IllllllIIl, nearestObj, minDist = nil, nil, math.huge local _lIllllIIII = os.clock() for obj in pairs(_IIIllIIIll) do if obj.Parent and _IIlIlIlIll(obj) and ( not respectSkip or (_IIIIllIIII[obj] or 0x0) <= _lIllllIIII) then local _IlIlIlIllI = _lIIIIIIIlI(obj) if _IlIlIlIllI then local _lllIllIIlI = (_IllIlIllll.Position - _IlIlIlIllI.Position).Magnitude if _lllIllIIlI < minDist then _IllllllIIl, nearestObj, minDist = _IlIlIlIllI, obj, _lllIllIIlI end
- end
- end
- end
- return _IllllllIIl, nearestObj, minDist end
- local function _IIlIlIIlll(_IllIlIllll, _IlIlIlIllI) local _llllIIllII = _IlIlIlIllI.CFrame local _IIIIllIlII = _llllIIllII + Vector3.new(0x0, _IIIlllllll.HoverHeight, 0x0) _IllIlIllll.CFrame = _IIIIllIlII _IllIlIllll.AssemblyLinearVelocity = Vector3.zero if _IIIlllllll.DipDown then task.wait(0.05) if not _IllIlIllll.Parent then return end
- _IllIlIllll.CFrame = _llllIIllII _IllIlIllll.AssemblyLinearVelocity = Vector3.zero task.wait(0.05) if not _IllIlIllll.Parent then return end
- _IllIlIllll.CFrame = _IIIIllIlII _IllIlIllll.AssemblyLinearVelocity = Vector3.zero end
- end
- local _IlIlllIlll = Instance.new("\083\099\114\101\101\110\071\117\105") _IlIlllIlll.Name = "\075\065\073\095\069\086\065\068\069\095\085\073" _IlIlllIlll.ResetOnSpawn = false _IlIlllIlll.Parent = _lIIIIIIIII local _lIlIIIlIII = Instance.new("\073\109\097\103\101\066\117\116\116\111\110") _lIlIIIlIII.Name = "\079\112\101\110\073\099\111\110" _lIlIIIlIII.Size = UDim2.fromOffset(0x32, 0x32) _lIlIIIlIII.Position = UDim2.new(0x0, 0xA, 0.10, -0x19) _lIlIIIlIII.Image = "\114\098\120\097\115\115\101\116\105\100\058\047\047\049\051\055\055\052\050\051\057\048\055\054\056\057\048\049" _lIlIIIlIII.ScaleType = Enum.ScaleType.Fit _lIlIIIlIII.BackgroundColor3 = Color3.fromRGB(0x19, 0x19, 0x1E) _lIlIIIlIII.Active = true _lIlIIIlIII.Draggable = true _lIlIIIlIII.Parent = _IlIlllIlll Instance.new("\085\073\067\111\114\110\101\114", _lIlIIIlIII).CornerRadius = UDim.new(0x1, 0x0) local _IllIIIlllI = Instance.new("\070\114\097\109\101") _IllIIIlllI.Name = "\077\097\105\110\070\114\097\109\101" _IllIIIlllI.Size = UDim2.fromOffset(0x136, 0x11D) _IllIIIlllI.Position = UDim2.new(0.5, -0x9B, 0.5, -0x8E) _IllIIIlllI.BackgroundColor3 = Color3.fromRGB(0x14, 0x14, 0x19) _IllIIIlllI.Visible = false _IllIIIlllI.Active = true _IllIIIlllI.Draggable = true _IllIIIlllI.Parent = _IlIlllIlll Instance.new("\085\073\067\111\114\110\101\114", _IllIIIlllI).CornerRadius = UDim.new(0x0, 0xC) local _IIlIllllIl = Instance.new("\085\073\083\116\114\111\107\101", _IllIIIlllI) _IIlIllllIl.Color = Color3.fromRGB(0x0, 0xAA, 0xFF) _IIlIllllIl.Thickness = 0x2 local _lIIlIlllII = Instance.new("\084\101\120\116\076\097\098\101\108") _lIIlIlllII.Size = UDim2.new(0x1, -0x32, 0x0, 0x26) _lIIlIlllII.Position = UDim2.fromOffset(0xA, 0x2) _lIIlIlllII.BackgroundTransparency = 0x1 _lIIlIlllII.Text = "\075\065\073\032\069\086\065\068\069\032\086\049\046\048" _lIIlIlllII.TextColor3 = Color3.fromRGB(0x0, 0xAA, 0xFF) _lIIlIlllII.TextSize = 0x12 _lIIlIlllII.Font = Enum.Font.GothamBold _lIIlIlllII.TextXAlignment = Enum.TextXAlignment.Left _lIIlIlllII.Parent = _IllIIIlllI local _IIlIIIIlIl = Instance.new("\084\101\120\116\066\117\116\116\111\110") _IIlIIIIlIl.Size = UDim2.fromOffset(0x1E, 0x1E) _IIlIIIIlIl.Position = UDim2.new(0x1, -0x24, 0x0, 0x5) _IIlIIIIlIl.Text = "\088" _IIlIIIIlIl.TextColor3 = Color3.new(0x1, 0x1, 0x1) _IIlIIIIlIl.BackgroundColor3 = Color3.fromRGB(0xBE, 0x37, 0x37) _IIlIIIIlIl.Font = Enum.Font.GothamBold _IIlIIIIlIl.Parent = _IllIIIlllI Instance.new("\085\073\067\111\114\110\101\114", _IIlIIIIlIl).CornerRadius = UDim.new(0x0, 0x7) local function _IlIIIllIll(label, y) local _IllIlIlIll = Instance.new("\084\101\120\116\066\117\116\116\111\110") _IllIlIlIll.Size = UDim2.new(0x1, -0x14, 0x0, 0x28) _IllIlIlIll.Position = UDim2.fromOffset(0xA, y) _IllIlIlIll.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) _IllIlIlIll.TextColor3 = Color3.new(0x1, 0x1, 0x1) _IllIlIlIll.Text = label _IllIlIlIll.TextSize = 0xF _IllIlIlIll.Font = Enum.Font.GothamBold _IllIlIlIll.Parent = _IllIIIlllI Instance.new("\085\073\067\111\114\110\101\114", _IllIlIlIll).CornerRadius = UDim.new(0x0, 0x8) return _IllIlIlIll end
- local _llllIlIlll = _IlIIIllIll("\070\080\083\032\066\111\111\115\116\058\032\079\070\070", 0x30) local _lIIlIlIlll = _IlIIIllIll("\084\105\099\107\101\116\032\069\083\080\058\032\079\078", 0x60) local _llIllIllIl = _IlIIIllIll("\065\117\116\111\032\070\097\114\109\058\032\079\070\070", 0x90) local _lIIIllIIlI = _IlIIIllIll("\083\107\121\032\080\108\097\116\102\111\114\109\058\032\079\070\070", 0xC0) local _IlIllllIIl = Instance.new("\084\101\120\116\076\097\098\101\108") _IlIllllIIl.Size = UDim2.new(0x1, -0x14, 0x0, 0x1C) _IlIllllIIl.Position = UDim2.fromOffset(0xA, 0xF0) _IlIllllIIl.BackgroundTransparency = 0x1 _IlIllllIIl.Text = "\082\101\097\100\121\032\124\032\084\105\107\084\111\107\058\032\064\116\114\097\119\107\119" _IlIllllIIl.TextColor3 = Color3.fromRGB(0xDC, 0xDC, 0xDC) _IlIllllIIl.TextSize = 0xC _IlIllllIIl.Font = Enum.Font.Gotham _IlIllllIIl.Parent = _IllIIIlllI local _IllIIllIIl, espEnabled, platformEnabled = false, true, false local _IlIIIllIlI = { GlobalShadows = Lighting.GlobalShadows, Brightness = Lighting.Brightness, Ambient = Lighting.Ambient, OutdoorAmbient = Lighting.OutdoorAmbient, ClockTime = Lighting.ClockTime, FogEnd = Lighting.FogEnd, FogColor = Lighting.FogColor, } local _llIIIIllII = {} for _, obj in ipairs(Lighting:GetChildren()) do if obj:IsA("\080\111\115\116\069\102\102\101\099\116") then _llIIIIllII[obj] = obj.Enabled end
- end
- _llllIlIlll.MouseButton1Click:Connect( function () _IllIIllIIl = not _IllIIllIIl if _IllIIllIIl then Lighting.GlobalShadows = false Lighting.Brightness = 0x2 Lighting.Ambient = Color3.new(0x1, 0x1, 0x1) Lighting.OutdoorAmbient = Color3.new(0x1, 0x1, 0x1) Lighting.ClockTime = 0xE Lighting.FogEnd = 0x186A0 Lighting.FogColor = Color3.new(0x1, 0x1, 0x1) for _, obj in ipairs(Lighting:GetChildren()) do if obj:IsA("\080\111\115\116\069\102\102\101\099\116") then obj.Enabled = false end
- end
- _llllIlIlll.Text = "\070\080\083\032\066\111\111\115\116\058\032\079\078" _llllIlIlll.BackgroundColor3 = Color3.fromRGB(0x19, 0x7D, 0x41) else Lighting.GlobalShadows = _IlIIIllIlI.GlobalShadows Lighting.Brightness = _IlIIIllIlI.Brightness Lighting.Ambient = _IlIIIllIlI.Ambient Lighting.OutdoorAmbient = _IlIIIllIlI.OutdoorAmbient Lighting.ClockTime = _IlIIIllIlI.ClockTime Lighting.FogEnd = _IlIIIllIlI.FogEnd Lighting.FogColor = _IlIIIllIlI.FogColor for obj, enabled in pairs(_llIIIIllII) do if obj.Parent then obj.Enabled = enabled end
- end
- _llllIlIlll.Text = "\070\080\083\032\066\111\111\115\116\058\032\079\070\070" _llllIlIlll.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) end
- end
- ) _lIIlIlIlll.MouseButton1Click:Connect( function () espEnabled = not espEnabled if espEnabled then for obj in pairs(_IIIllIIIll) do _lIlIllllII(obj) end
- _lIIlIlIlll.Text = "\084\105\099\107\101\116\032\069\083\080\058\032\079\078" _lIIlIlIlll.BackgroundColor3 = Color3.fromRGB(0x19, 0x7D, 0x41) else for obj in pairs(_llIIlIllll) do _llIlIllIIl(obj) end
- _lIIlIlIlll.Text = "\084\105\099\107\101\116\032\069\083\080\058\032\079\070\070" _lIIlIlIlll.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) end
- end
- ) local function _IlllIlIlll(state) platformEnabled = state if state then local _IllIlIllll = _IIllIlIIIl() if not _IllIlIllll then platformEnabled = false; return end
- if not platformCenter then _IIlIIllllI(_IllIlIllll) end
- _IIlIllllIl() _lIIIlIlIII(_IllIlIllll) _lIIIllIIlI.Text = "\083\107\121\032\080\108\097\116\102\111\114\109\058\032\079\078" _lIIIllIIlI.BackgroundColor3 = Color3.fromRGB(0x19, 0x7D, 0x41) else _IlIlIIIIIl() _lIIIllIIlI.Text = "\083\107\121\032\080\108\097\116\102\111\114\109\058\032\079\070\070" _lIIIllIIlI.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) end
- end
- _lIIIllIIlI.MouseButton1Click:Connect( function () _IlllIlIlll( not platformEnabled) end
- ) local function _lllIllIIII(state) if state == _lllIlIIlII then return end
- if state then local _IllIlIllll = _IIllIlIIIl() if not _IllIlIllll then _IlIllllIIl.Text = "\067\104\097\114\097\099\116\101\114\032\110\111\116\032\114\101\097\100\121"; return end
- if not platformCenter then _IIlIIllllI(_IllIlIllll) end
- _IIlIllllIl() _lllIlIIlII = true platformEnabled = true _lIIIlIlIII(_IllIlIllll) _lIIIllIIlI.Text = "\083\107\121\032\080\108\097\116\102\111\114\109\058\032\079\078" _lIIIllIIlI.BackgroundColor3 = Color3.fromRGB(0x19, 0x7D, 0x41) _llIllIllIl.Text = "\065\117\116\111\032\070\097\114\109\058\032\079\078" _llIllIllIl.BackgroundColor3 = Color3.fromRGB(0x19, 0x7D, 0x41) else _lllIlIIlII = false local _IllIlIllll = _IIllIlIIIl() if _IllIlIllll and groundCFrame then _IllIlIllll.CFrame = groundCFrame; _IllIlIllll.AssemblyLinearVelocity = Vector3.zero end
- _IlIlIIIIIl() platformEnabled = false _lIIIllIIlI.Text = "\083\107\121\032\080\108\097\116\102\111\114\109\058\032\079\070\070" _lIIIllIIlI.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) _llIllIllIl.Text = "\065\117\116\111\032\070\097\114\109\058\032\079\070\070" _llIllIllIl.BackgroundColor3 = Color3.fromRGB(0x37, 0x37, 0x41) end
- end
- _llIllIllIl.MouseButton1Click:Connect( function () _lllIllIIII( not _lllIlIIlII) end
- ) _lIlIIIlIII.MouseButton1Click:Connect( function () _IllIIIlllI.Visible = not _IllIIIlllI.Visible end
- ) _IIlIIIIlIl.MouseButton1Click:Connect( function () _IllIIIlllI.Visible = false end
- ) local function _IlIlIIlIll() local _IllIlIllll = _IIllIlIIIl() if not _IllIlIllll then return end
- _IIlIllllIl() local _IlIlIlIllI, obj = _llIlIIIlII(_IllIlIllll, true) if not _IlIlIlIllI then if platformStandCFrame and (_IllIlIllll.Position - platformStandCFrame.Position).Magnitude > 0x14 then _lIIIlIlIII(_IllIlIllll) end
- return end
- _lIIlIIIIIl[obj] = (_lIIlIIIIIl[obj] or 0x0) + 0x1 if _lIIlIIIIIl[obj] > _IIIlllllll.MaxAttempts then _IIIIllIIII[obj] = os.clock() + _IIIlllllll.SkipSeconds _lIIlIIIIIl[obj] = nil return end
- _llIlIIIIll = obj _IIlIlIIlll(_IllIlIllll, _IlIlIlIllI) task.wait(_IIIlllllll.StayTime) local _IlIlIIIllI = _IIllIlIIIl() if _IlIlIIIllI and _lllIlIIlII then _lIIIlIlIII(_IlIlIIIllI) end
- end
- task.spawn( function () while alive and _IlIlllIlll.Parent do if _lllIlIIlII then local _lIlIIlIIll, err = pcall(_IlIlIIlIll) if not _lIlIIlIIll then warn("\075\065\073\032\065\117\116\111\032\070\097\114\109\032\101\114\114\111\114\058\032" .. tostring(err)) end
- _llIllIllIl.Text = "\065\117\116\111\032\070\097\114\109\058\032\079\078" end
- task.wait(_IIIlllllll.FarmDelay) end
- end
- ) _lIllIIllIl.CharacterAdded:Connect( function () task.wait(0x1) if _lllIlIIlII then local _IllIlIllll = _IIllIlIIIl() if _IllIlIllll then _lIIIlIlIII(_IllIlIllll) end
- end
- end
- ) _IlIlllIlll.Destroying:Connect( function () alive = false _lllIlIIlII = false _IlIlIIIIIl() for obj in pairs(_llIIlIllll) do _llIlIllIIl(obj) end
- end
- ) print("\075\065\073\032\069\086\065\068\069\032\086\049\046\048\032\108\111\097\100\101\100") end
- )(...)
+local Players = game:GetService("Players")
+local Lighting = game:GetService("Lighting")
+local TweenService = game:GetService("TweenService")
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local Config = {
+	    PlatformSize = Vector3.new(30, 1, 30),
+	    PlatformHeight = 300,
+	    PlatformImage = "rbxassetid://107555001404229",
+	    HoverHeight = 3,
+	    DipDown = true,
+	    StayTime = 0.15,
+	    FarmDelay = 2,
+	    MaxAttempts = 3,
+	    SkipSeconds = 2,
+}
+
+local effects = workspace:FindFirstChild("Effects") or workspace:FindFirstChild("Tickets") or workspace
+local farming, alive, collected = false, true, 0
+local lastTarget, platform, platformCenter, platformStandCFrame, groundCFrame
+local tickets = {}
+local skipUntil = setmetatable({}, { __mode = "k" })
+local attempts = setmetatable({}, { __mode = "k" })
+local highlights = {}
+
+local function getRoot()
+	    local char = player.Character
+	    local hum = char and char:FindFirstChildOfClass("Humanoid")
+	    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	    if hum and hum.Health > 0 and hrp then return hrp end
+end
+
+local function getSpecificName(visual)
+	    for _, child in ipairs(visual:GetChildren()) do
+		        if child:IsA("Model") and child.Name ~= "AnimationController" and child.Name ~= "MAS_files" then
+			            local lower = string.lower(child.Name)
+			            if lower ~= "ticket" and not string.find(lower, "ticket", 1, true) then
+				                return child.Name
+			end
+		end
+	end
+end
+
+local function isValidTicket(obj)
+	    if obj.Name ~= "Visual" then return false end
+	    local curr = obj
+	    while curr and curr ~= workspace do
+		        if string.find(string.lower(curr.Name), "pad", 1, true) then return false end
+		        curr = curr.Parent
+	end
+	    if not getSpecificName(obj) then return false end
+	    local part = obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart", true)
+	    return part ~= nil and part.Position.Y >= -2000 and not (part.Position.X == 0 and part.Position.Z == 0)
+end
+
+local function getPart(obj)
+	    return obj:IsA("BasePart") and obj or obj:FindFirstChildWhichIsA("BasePart", true)
+end
+
+local function addESP(obj)
+	    if not isValidTicket(obj) or highlights[obj] then return end
+	    local h = Instance.new("Highlight")
+	    h.Name = "KAI_TicketESP"
+	    h.Adornee = obj
+	    h.FillColor = Color3.fromRGB(0, 255, 100)
+	    h.OutlineColor = Color3.fromRGB(0, 170, 255)
+	    h.DepthMode = Enum.HighlightDepthMode.AlwaysOnTop
+	    h.Parent = playerGui
+	    highlights[obj] = h
+end
+
+local function removeESP(obj)
+	    if highlights[obj] then highlights[obj]:Destroy(); highlights[obj] = nil end
+end
+
+local function trackTicket(obj)
+	    if isValidTicket(obj) then tickets[obj] = true; addESP(obj) end
+end
+
+for _, obj in ipairs(effects:GetDescendants()) do trackTicket(obj) end
+
+effects.DescendantAdded:Connect(function(obj)
+	    task.wait(0.2)
+	    if alive then trackTicket(obj) end
+end)
+
+effects.DescendantRemoving:Connect(function(obj)
+	    if tickets[obj] then
+		        tickets[obj] = nil
+		        removeESP(obj)
+		        if obj == lastTarget then
+			            collected += 1
+			            lastTarget = nil
+		end
+	end
+end)
+
+local function ensurePlatform()
+	    if platform and platform.Parent then return end
+	    if not platformCenter then return end
+	    platform = Instance.new("Part")
+	    platform.Name = "KAI_TicketFarmPlatform"
+	    platform.Anchored = true
+	    platform.CanCollide = true
+	    platform.Size = Config.PlatformSize
+	    platform.Position = platformCenter
+	    platform.Material = Enum.Material.SmoothPlastic
+	    platform.Color = Color3.fromRGB(35, 35, 45)
+	    platform.Parent = workspace
+	    if Config.PlatformImage ~= "" then
+		        local decal = Instance.new("Decal")
+		        decal.Texture = Config.PlatformImage
+		        decal.Face = Enum.NormalId.Top
+		        decal.Parent = platform
+	end
+end
+
+local function buildPlatform(hrp)
+	    groundCFrame = hrp.CFrame
+	    platformCenter = hrp.Position + Vector3.new(0, Config.PlatformHeight, 0)
+	    platformStandCFrame = CFrame.new(platformCenter + Vector3.new(0, Config.PlatformSize.Y / 2 + 3, 0))
+	    ensurePlatform()
+end
+
+local function returnToPlatform(hrp)
+	    if not platformStandCFrame then return end
+	    ensurePlatform()
+	    hrp.CFrame = platformStandCFrame
+	    hrp.AssemblyLinearVelocity = Vector3.zero
+end
+
+local function removePlatform()
+	    if platform then platform:Destroy(); platform = nil end
+	    platformCenter, platformStandCFrame = nil, nil
+end
+
+local function findNearest(hrp, respectSkip)
+	    local nearest, nearestObj, minDist = nil, nil, math.huge
+	    local now = os.clock()
+	    for obj in pairs(tickets) do
+		        if obj.Parent and isValidTicket(obj) and (not respectSkip or (skipUntil[obj] or 0) <= now) then
+			            local part = getPart(obj)
+			            if part then
+				                local dist = (hrp.Position - part.Position).Magnitude
+				                if dist < minDist then nearest, nearestObj, minDist = part, obj, dist end
+			end
+		end
+	end
+	    return nearest, nearestObj, minDist
+end
+
+local function collectAt(hrp, part)
+	    local base = part.CFrame
+	    local up = base + Vector3.new(0, Config.HoverHeight, 0)
+	    hrp.CFrame = up
+	    hrp.AssemblyLinearVelocity = Vector3.zero
+	    if Config.DipDown then
+		        task.wait(0.05)
+		        if not hrp.Parent then return end
+		        hrp.CFrame = base
+		        hrp.AssemblyLinearVelocity = Vector3.zero
+		        task.wait(0.05)
+		        if not hrp.Parent then return end
+		        hrp.CFrame = up
+		        hrp.AssemblyLinearVelocity = Vector3.zero
+	end
+end
+
+-- UI
+local gui = Instance.new("ScreenGui")
+gui.Name = "KAI_EVADE_UI"
+gui.ResetOnSpawn = false
+gui.Parent = playerGui
+
+local icon = Instance.new("ImageButton")
+icon.Name = "OpenIcon"
+icon.Size = UDim2.fromOffset(50, 50)
+icon.Position = UDim2.new(0, 10, 0.10, -25)
+icon.Image = "rbxassetid://137742390768901"
+icon.ScaleType = Enum.ScaleType.Fit
+icon.BackgroundColor3 = Color3.fromRGB(25, 25, 30)
+icon.Active = true
+icon.Draggable = true
+icon.Parent = gui
+Instance.new("UICorner", icon).CornerRadius = UDim.new(1, 0)
+
+local frame = Instance.new("Frame")
+frame.Name = "MainFrame"
+frame.Size = UDim2.fromOffset(310, 285)
+frame.Position = UDim2.new(0.5, -155, 0.5, -142)
+frame.BackgroundColor3 = Color3.fromRGB(20, 20, 25)
+frame.Visible = false
+frame.Active = true
+frame.Draggable = true
+frame.Parent = gui
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 12)
+local frameStroke = Instance.new("UIStroke", frame)
+frameStroke.Color = Color3.fromRGB(0, 170, 255)
+frameStroke.Thickness = 2
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, -50, 0, 38)
+title.Position = UDim2.fromOffset(10, 2)
+title.BackgroundTransparency = 1
+title.Text = "KAI EVADE V1.0"
+title.TextColor3 = Color3.fromRGB(0, 170, 255)
+title.TextSize = 18
+title.Font = Enum.Font.GothamBold
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.Parent = frame
+
+local close = Instance.new("TextButton")
+close.Size = UDim2.fromOffset(30, 30)
+close.Position = UDim2.new(1, -36, 0, 5)
+close.Text = "X"
+close.TextColor3 = Color3.new(1, 1, 1)
+close.BackgroundColor3 = Color3.fromRGB(190, 55, 55)
+close.Font = Enum.Font.GothamBold
+close.Parent = frame
+Instance.new("UICorner", close).CornerRadius = UDim.new(0, 7)
+
+local function makeButton(label, y)
+	    local b = Instance.new("TextButton")
+	    b.Size = UDim2.new(1, -20, 0, 40)
+	    b.Position = UDim2.fromOffset(10, y)
+	    b.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+	    b.TextColor3 = Color3.new(1, 1, 1)
+	    b.Text = label
+	    b.TextSize = 15
+	    b.Font = Enum.Font.GothamBold
+	    b.Parent = frame
+	    Instance.new("UICorner", b).CornerRadius = UDim.new(0, 8)
+	    return b
+end
+
+local fpsBtn = makeButton("FPS Boost: OFF", 48)
+local espBtn = makeButton("Ticket ESP: ON", 96)
+local farmBtn = makeButton("Auto Farm: OFF", 144)
+local platformBtn = makeButton("Sky Platform: OFF", 192)
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, -20, 0, 28)
+status.Position = UDim2.fromOffset(10, 240)
+status.BackgroundTransparency = 1
+status.Text = "Ready | TikTok: @trawkw"
+status.TextColor3 = Color3.fromRGB(220, 220, 220)
+status.TextSize = 12
+status.Font = Enum.Font.Gotham
+status.Parent = frame
+
+local fpsEnabled, espEnabled, platformEnabled = false, true, false
+local savedLighting = {
+	    GlobalShadows = Lighting.GlobalShadows,
+	    Brightness = Lighting.Brightness,
+	    Ambient = Lighting.Ambient,
+	    OutdoorAmbient = Lighting.OutdoorAmbient,
+	    ClockTime = Lighting.ClockTime,
+	    FogEnd = Lighting.FogEnd,
+	    FogColor = Lighting.FogColor,
+}
+local savedEffects = {}
+for _, obj in ipairs(Lighting:GetChildren()) do
+	    if obj:IsA("PostEffect") then savedEffects[obj] = obj.Enabled end
+end
+
+fpsBtn.MouseButton1Click:Connect(function()
+	    fpsEnabled = not fpsEnabled
+	    if fpsEnabled then
+		        Lighting.GlobalShadows = false
+		        Lighting.Brightness = 2
+		        Lighting.Ambient = Color3.new(1, 1, 1)
+		        Lighting.OutdoorAmbient = Color3.new(1, 1, 1)
+		        Lighting.ClockTime = 14
+		        Lighting.FogEnd = 100000
+		        Lighting.FogColor = Color3.new(1, 1, 1)
+		        for _, obj in ipairs(Lighting:GetChildren()) do if obj:IsA("PostEffect") then obj.Enabled = false end end
+		        fpsBtn.Text = "FPS Boost: ON"
+		        fpsBtn.BackgroundColor3 = Color3.fromRGB(25, 125, 65)
+	else
+		        Lighting.GlobalShadows = savedLighting.GlobalShadows
+		        Lighting.Brightness = savedLighting.Brightness
+		        Lighting.Ambient = savedLighting.Ambient
+		        Lighting.OutdoorAmbient = savedLighting.OutdoorAmbient
+		        Lighting.ClockTime = savedLighting.ClockTime
+		        Lighting.FogEnd = savedLighting.FogEnd
+		        Lighting.FogColor = savedLighting.FogColor
+		        for obj, enabled in pairs(savedEffects) do if obj.Parent then obj.Enabled = enabled end end
+		        fpsBtn.Text = "FPS Boost: OFF"
+		        fpsBtn.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+	end
+end)
+
+espBtn.MouseButton1Click:Connect(function()
+	    espEnabled = not espEnabled
+	    if espEnabled then
+		        for obj in pairs(tickets) do addESP(obj) end
+		        espBtn.Text = "Ticket ESP: ON"
+		        espBtn.BackgroundColor3 = Color3.fromRGB(25, 125, 65)
+	else
+		        for obj in pairs(highlights) do removeESP(obj) end
+		        espBtn.Text = "Ticket ESP: OFF"
+	        espBtn.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+	end
+end)
+
+local function setPlatform(state)
+	    platformEnabled = state
+	    if state then
+		        local hrp = getRoot()
+		        if not hrp then platformEnabled = false; return end
+		        if not platformCenter then buildPlatform(hrp) end
+		        ensurePlatform()
+		        returnToPlatform(hrp)
+		        platformBtn.Text = "Sky Platform: ON"
+		        platformBtn.BackgroundColor3 = Color3.fromRGB(25, 125, 65)
+	else
+		        removePlatform()
+		        platformBtn.Text = "Sky Platform: OFF"
+		        platformBtn.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+	end
+end
+
+platformBtn.MouseButton1Click:Connect(function() setPlatform(not platformEnabled) end)
+
+local function setFarming(state)
+	    if state == farming then return end
+	    if state then
+		        local hrp = getRoot()
+		        if not hrp then status.Text = "Character not ready"; return end
+		        if not platformCenter then buildPlatform(hrp) end
+		        ensurePlatform()
+		        farming = true
+		        platformEnabled = true
+		        returnToPlatform(hrp)
+		        platformBtn.Text = "Sky Platform: ON"
+		        platformBtn.BackgroundColor3 = Color3.fromRGB(25, 125, 65)
+		        farmBtn.Text = "Auto Farm: ON"
+		        farmBtn.BackgroundColor3 = Color3.fromRGB(25, 125, 65)
+	else
+		        farming = false
+		        local hrp = getRoot()
+		        if hrp and groundCFrame then hrp.CFrame = groundCFrame; hrp.AssemblyLinearVelocity = Vector3.zero end
+		        removePlatform()
+		        platformEnabled = false
+		        platformBtn.Text = "Sky Platform: OFF"
+		        platformBtn.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+		        farmBtn.Text = "Auto Farm: OFF"
+		        farmBtn.BackgroundColor3 = Color3.fromRGB(55, 55, 65)
+	end
+end
+
+farmBtn.MouseButton1Click:Connect(function() setFarming(not farming) end)
+icon.MouseButton1Click:Connect(function() frame.Visible = not frame.Visible end)
+close.MouseButton1Click:Connect(function() frame.Visible = false end)
+
+local function farmStep()
+	    local hrp = getRoot()
+	    if not hrp then return end
+	    ensurePlatform()
+	    local part, obj = findNearest(hrp, true)
+	    if not part then
+		        if platformStandCFrame and (hrp.Position - platformStandCFrame.Position).Magnitude > 20 then returnToPlatform(hrp) end
+		        return
+	end
+	    attempts[obj] = (attempts[obj] or 0) + 1
+	    if attempts[obj] > Config.MaxAttempts then
+		        skipUntil[obj] = os.clock() + Config.SkipSeconds
+		        attempts[obj] = nil
+		        return
+	end
+	    lastTarget = obj
+	    collectAt(hrp, part)
+	    task.wait(Config.StayTime)
+	    local current = getRoot()
+	    if current and farming then returnToPlatform(current) end
+end
+
+task.spawn(function()
+	    while alive and gui.Parent do
+		        if farming then
+			            local ok, err = pcall(farmStep)
+			            if not ok then warn("KAI Auto Farm error: " .. tostring(err)) end
+			            farmBtn.Text = "Auto Farm: ON"
+		end
+		        task.wait(Config.FarmDelay)
+	end
+end)
+
+player.CharacterAdded:Connect(function()
+	    task.wait(1)
+	    if farming then
+		        local hrp = getRoot()
+		        if hrp then returnToPlatform(hrp) end
+	end
+end)
+
+gui.Destroying:Connect(function()
+	    alive = false
+	    farming = false
+	    removePlatform()
+	    for obj in pairs(highlights) do removeESP(obj) end
+end)
+
+print("KAI EVADE V1.0 loaded")
